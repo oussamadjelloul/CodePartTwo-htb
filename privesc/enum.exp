@@ -1,0 +1,76 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set target "10.10.11.82"
+set user "marco"
+set password "sweetangelbabylove"
+
+spawn ssh -o StrictHostKeyChecking=no ${user}@${target}
+
+expect {
+    "password:" {
+        send "${password}\r"
+        exp_continue
+    }
+    "$ " {
+        send "echo '=== SUDO CHECK ==='\r"
+        expect "$ "
+        send "sudo -l 2>&1\r"
+        expect "$ "
+
+        send "echo '=== BASIC INFO ==='\r"
+        expect "$ "
+        send "id\r"
+        expect "$ "
+        send "uname -a\r"
+        expect "$ "
+
+        send "echo '=== SUID BINARIES ==='\r"
+        expect "$ "
+        send "find / -perm -4000 -type f 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== CAPABILITIES ==='\r"
+        expect "$ "
+        send "getcap -r / 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== CRONTAB ==='\r"
+        expect "$ "
+        send "cat /etc/crontab\r"
+        expect "$ "
+        send "ls -la /etc/cron* 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== PROCESSES ==='\r"
+        expect "$ "
+        send "ps auxww | head -30\r"
+        expect "$ "
+
+        send "echo '=== INTERNAL SERVICES ==='\r"
+        expect "$ "
+        send "ss -tulpn 2>/dev/null || netstat -tulpn 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== HOME DIRECTORIES ==='\r"
+        expect "$ "
+        send "ls -la /home\r"
+        expect "$ "
+
+        send "echo '=== INTERESTING DIRECTORIES ==='\r"
+        expect "$ "
+        send "ls -la /opt 2>/dev/null\r"
+        expect "$ "
+        send "ls -la /var/www 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== WRITABLE DIRECTORIES ==='\r"
+        expect "$ "
+        send "find / -writable -type d 2>/dev/null | grep -v proc | head -20\r"
+        expect "$ "
+
+        send "exit\r"
+    }
+}
+
+expect eof

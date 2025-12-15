@@ -1,0 +1,27 @@
+# Nmap 7.95 scan initiated Mon Dec 15 18:10:11 2025 as: /usr/lib/nmap/nmap --privileged -p- -T4 -oN /path/to/workspace/recon/allports.nmap 10.10.11.82
+Warning: 10.10.11.82 giving up on port because retransmission cap hit (6).
+Nmap scan report for 10.10.11.82
+Host is up (0.14s latency).
+Not shown: 65516 closed tcp ports (reset)
+PORT      STATE    SERVICE
+22/tcp    open     ssh
+8000/tcp  open     http-alt
+9801/tcp  filtered sstp-2
+13743/tcp filtered unknown
+17662/tcp filtered unknown
+31509/tcp filtered unknown
+32691/tcp filtered unknown
+33047/tcp filtered unknown
+35422/tcp filtered unknown
+36138/tcp filtered unknown
+38887/tcp filtered unknown
+39605/tcp filtered unknown
+41081/tcp filtered unknown
+45132/tcp filtered unknown
+48632/tcp filtered unknown
+50291/tcp filtered unknown
+53456/tcp filtered unknown
+61681/tcp filtered unknown
+63282/tcp filtered unknown
+
+# Nmap done at Mon Dec 15 18:30:06 2025 -- 1 IP address (1 host up) scanned in 1194.77 seconds

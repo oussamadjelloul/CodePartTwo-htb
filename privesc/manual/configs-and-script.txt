@@ -1,0 +1,177 @@
+spawn ssh -o StrictHostKeyChecking=no marco@10.10.11.82
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+marco@10.10.11.82's password: 
+Welcome to Ubuntu 20.04.6 LTS (GNU/Linux 5.4.0-216-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon 15 Dec 2025 05:34:29 PM UTC
+
+  System load:           0.3
+  Usage of /:            60.6% of 5.08GB
+  Memory usage:          35%
+  Swap usage:            0%
+  Processes:             234
+  Users logged in:       1
+  IPv4 address for eth0: 10.10.11.82
+  IPv6 address for eth0: dead:beef::250:56ff:fe94:499
+
+
+Expanded Security Maintenance for Infrastructure is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Infra to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+Failed to connect to https://changelogs.ubuntu.com/meta-release-lts. Check your Internet connection or proxy settings
+
+
+Last login: Mon Dec 15 17:34:32 2025 from 10.10.16.124
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ echo '=== NPBACKUP.CONF IN HOME ==='
+=== NPBACKUP.CONF IN HOME ===
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ cat /home/marco/npbackup.conf
+conf_version: 3.0.1
+audience: public
+repos:
+  default:
+    repo_uri: 
+      __NPBACKUP__wd9051w9Y0p4ZYWmIxMqKHP81/phMlzIOYsL01M9Z7IxNzQzOTEwMDcxLjM5NjQ0Mg8PDw8PDw8PDw8PDw8PD6yVSCEXjl8/9rIqYrh8kIRhlKm4UPcem5kIIFPhSpDU+e+E__NPBACKUP__
+    repo_group: default_group
+    backup_opts:
+      paths:
+      - /home/app/app/
+      source_type: folder_list
+      exclude_files_larger_than: 0.0
+    repo_opts:
+      repo_password: 
+        __NPBACKUP__v2zdDN21b0c7TSeUZlwezkPj3n8wlR9Cu1IJSMrSctoxNzQzOTEwMDcxLjM5NjcyNQ8PDw8PDw8PDw8PDw8PD0z8n8DrGuJ3ZVWJwhBl0GHtbaQ8lL3fB0M=__NPBACKUP__
+      retention_policy: {}
+      prune_max_unused: 0
+    prometheus: {}
+    env: {}
+    is_protected: false
+groups:
+  default_group:
+    backup_opts:
+      paths: []
+      source_type:
+      stdin_from_command:
+      stdin_filename:
+      tags: []
+      compression: auto
+      use_fs_snapshot: true
+      ignore_cloud_files: true
+      one_file_system: false
+      priority: low
+      exclude_caches: true
+      excludes_case_ignore: false
+      exclude_files:
+      - excludes/generic_excluded_extensions
+      - excludes/generic_excludes
+      - excludes/windows_excludes
+      - excludes/linux_excludes
+      exclude_patterns: []
+      exclude_files_larger_than:
+      additional_parameters:
+      additional_backup_only_parameters:
+      minimum_backup_size_error: 10 MiB
+      pre_exec_commands: []
+      pre_exec_per_command_timeout: 3600
+      pre_exec_failure_is_fatal: false
+      post_exec_commands: []
+      post_exec_per_command_timeout: 3600
+      post_exec_failure_is_fatal: false
+      post_exec_execute_even_on_backup_error: true
+      post_backup_housekeeping_percent_chance: 0
+      post_backup_housekeeping_interval: 0
+    repo_opts:
+      repo_password:
+      repo_password_command:
+      minimum_backup_age: 1440
+      upload_speed: 800 Mib
+      download_speed: 0 Mib
+      backend_connections: 0
+      retention_policy:
+        last: 3
+        hourly: 72
+        daily: 30
+        weekly: 4
+        monthly: 12
+        yearly: 3
+        tags: []
+        keep_within: true
+        group_by_host: true
+        group_by_tags: true
+        group_by_paths: false
+        ntp_server:
+      prune_max_unused: 0 B
+      prune_max_repack_size:
+    prometheus:
+      backup_job: ${MACHINE_ID}
+      group: ${MACHINE_GROUP}
+    env:
+      env_variables: {}
+      encrypted_env_variables: {}
+    is_protected: false
+identity:
+  machine_id: ${HOSTNAME}__blw0
+  machine_group:
+global_prometheus:
+  metrics: false
+  instance: ${MACHINE_ID}
+  destination:
+  http_username:
+  http_password:
+  additional_labels: {}
+  no_cert_verify: false
+global_options:
+  auto_upgrade: false
+  auto_upgrade_percent_chance: 5
+  auto_upgrade_interval: 15
+  auto_upgrade_server_url:
+  auto_upgrade_server_username:
+  auto_upgrade_server_password:
+  auto_upgrade_host_identity: ${MACHINE_ID}
+  auto_upgrade_group: ${MACHINE_GROUP}
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ echo '=== FULL NPBACKUP-CLI SCRIPT ==='
+=== FULL NPBACKUP-CLI SCRIPT ===
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ cat /usr/local/bin/npbackup-cli
+#!/usr/bin/python3
+# -*- coding: utf-8 -*-
+import re
+import sys
+from npbackup.__main__ import main
+if __name__ == '__main__':
+    # Block restricted flag
+    if '--external-backend-binary' in sys.argv:
+        print("Error: '--external-backend-binary' flag is restricted for use.")
+        sys.exit(1)
+
+    sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', '', sys.argv[0])
+    sys.exit(main())
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ echo '=== CHECK IF WE CAN FIND NPBACKUP MODULE ==='
+=== CHECK IF WE CAN FIND NPBACKUP MODULE ===
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ find / -name 'npbackup' -type d 2>/dev/null | head -10
+/usr/local/lib/python3.8/dist-packages/npbackup
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ echo '=== TRY SHOWING CONFIG ==='
+=== TRY SHOWING CONFIG ===
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ sudo /usr/local/bin/npbackup-cli --show-config 2>&1
+2025-12-15 17:34:46,052 :: INFO :: npbackup 3.0.1-linux-UnknownBuildType-x64-legacy-public-3.8-i 2025032101 - Copyright (C) 2022-2025 NetInvent running as root
+2025-12-15 17:34:46,052 :: CRITICAL :: Cannot run without configuration file.
+2025-12-15 17:34:46,058 :: INFO :: ExecTime = 0:00:00.008375, finished, state is: critical.
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ echo '=== CHECK VERSION ==='
+=== CHECK VERSION ===
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ sudo /usr/local/bin/npbackup-cli --version 2>&1
+npbackup 3.0.1-linux-UnknownBuildType-x64-legacy-public-3.8-i 2025032101 - Copyright (C) 2022-2025 NetInvent running as root
+2025-12-15 17:34:47,773 :: INFO :: ExecTime = 0:00:00.007073, finished, state is: success.
+]0;marco@codeparttwo: ~[01;32mmarco@codeparttwo[00m:[01;34m~[00m$ exit
+logout
+Connection to 10.10.11.82 closed.

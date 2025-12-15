@@ -1,0 +1,45 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set target "10.10.11.82"
+set user "marco"
+set password "sweetangelbabylove"
+
+spawn ssh -o StrictHostKeyChecking=no ${user}@${target}
+
+expect {
+    "password:" {
+        send "${password}\r"
+        exp_continue
+    }
+    "$ " {
+        send "echo '=== NPBACKUP.CONF IN HOME ==='\r"
+        expect "$ "
+        send "cat /home/marco/npbackup.conf\r"
+        expect "$ "
+
+        send "echo '=== FULL NPBACKUP-CLI SCRIPT ==='\r"
+        expect "$ "
+        send "cat /usr/local/bin/npbackup-cli\r"
+        expect "$ "
+
+        send "echo '=== CHECK IF WE CAN FIND NPBACKUP MODULE ==='\r"
+        expect "$ "
+        send "find / -name 'npbackup' -type d 2>/dev/null | head -10\r"
+        expect "$ "
+
+        send "echo '=== TRY SHOWING CONFIG ==='\r"
+        expect "$ "
+        send "sudo /usr/local/bin/npbackup-cli --show-config 2>&1\r"
+        expect "$ "
+
+        send "echo '=== CHECK VERSION ==='\r"
+        expect "$ "
+        send "sudo /usr/local/bin/npbackup-cli --version 2>&1\r"
+        expect "$ "
+
+        send "exit\r"
+    }
+}
+
+expect eof

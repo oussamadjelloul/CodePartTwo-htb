@@ -1,0 +1,5 @@
+/download             (Status: 200) [Size: 10708]
+/login                (Status: 200) [Size: 667]
+/register             (Status: 200) [Size: 651]
+/logout               (Status: 302) [Size: 189] [--> /]
+/dashboard            (Status: 302) [Size: 199] [--> /login]

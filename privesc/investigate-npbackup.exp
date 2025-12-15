@@ -1,0 +1,73 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set target "10.10.11.82"
+set user "marco"
+set password "sweetangelbabylove"
+
+spawn ssh -o StrictHostKeyChecking=no ${user}@${target}
+
+expect {
+    "password:" {
+        send "${password}\r"
+        exp_continue
+    }
+    "$ " {
+        send "echo '=== NPBACKUP BINARY INFO ==='\r"
+        expect "$ "
+        send "ls -la /usr/local/bin/npbackup-cli\r"
+        expect "$ "
+        send "file /usr/local/bin/npbackup-cli\r"
+        expect "$ "
+
+        send "echo '=== NPBACKUP DIRECTORY ==='\r"
+        expect "$ "
+        send "ls -la /opt/npbackup-cli/\r"
+        expect "$ "
+
+        send "echo '=== NPBACKUP HELP ==='\r"
+        expect "$ "
+        send "/usr/local/bin/npbackup-cli --help 2>&1\r"
+        expect "$ "
+
+        send "echo '=== NPBACKUP WITH SUDO ==='\r"
+        expect "$ "
+        send "sudo /usr/local/bin/npbackup-cli --help 2>&1\r"
+        expect "$ "
+
+        send "echo '=== CHECK FOR CONFIG FILES ==='\r"
+        expect "$ "
+        send "find /etc -name '*npbackup*' 2>/dev/null\r"
+        expect "$ "
+        send "find /home/marco -name '*npbackup*' 2>/dev/null\r"
+        expect "$ "
+        send "find /opt -name '*npbackup*' 2>/dev/null\r"
+        expect "$ "
+
+        send "echo '=== READ NPBACKUP SCRIPT ==='\r"
+        expect "$ "
+        send "cat /usr/local/bin/npbackup-cli 2>&1 | head -100\r"
+        expect "$ "
+
+        send "echo '=== CHECK OPT DIRECTORY CONTENTS ==='\r"
+        expect "$ "
+        send "ls -laR /opt/npbackup-cli/ 2>&1\r"
+        expect "$ "
+
+        send "echo '=== INVESTIGATE PORT 8000 ==='\r"
+        expect "$ "
+        send "curl -I http://127.0.0.1:8000/ 2>&1 | head -20\r"
+        expect "$ "
+
+        send "echo '=== CHECK BACKUPS GROUP FILES ==='\r"
+        expect "$ "
+        send "find / -group backups -type f 2>/dev/null | head -20\r"
+        expect "$ "
+        send "find / -group backups -type d 2>/dev/null | head -20\r"
+        expect "$ "
+
+        send "exit\r"
+    }
+}
+
+expect eof
